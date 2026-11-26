@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>모션 테스트 — 모델링 → 리깅 → 애니메이션</title>
+  <script type="importmap">
+    { "imports": { "three": "/vendor/three.module.js", "three/addons/": "/vendor/addons/" } }
+  </script>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>모션 테스트</h1>
+    <p class="sub">이미지 → 3D 메시(Hunyuan3D) → 자동 리깅(UniRig) → 애니메이션(UniMate) · 같은 동작을 Kimodo 와 비교</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <h2>테스트</h2>
+      <ul id="runs" class="runs"></ul>
+      <details class="new" id="new-box">
+        <summary>새 테스트 실행</summary>
+        <form id="new-form">
+          <label>이름 <input name="name" required pattern="[a-z0-9][a-z0-9-]{0,39}" placeholder="예: knight-walk" /></label>
+          <label>캐릭터 이미지 URL <input name="image_url" type="url" required placeholder="https://…/character.png" /></label>
+          <label>UniMate 프롬프트(줄마다 하나) <textarea name="prompts" rows="3">An object walks forward.
+An object waves its right arm.</textarea></label>
+          <label>Kimodo 프롬프트(사람형일 때) <input name="kimodo_prompt" placeholder="A person walks forward." /></label>
+          <button type="submit">실행</button>
+          <p class="form-msg" id="form-msg" role="status"></p>
+        </form>
+      </details>
+    </aside>
+
+    <main>
+      <section class="steps" id="steps" aria-label="파이프라인 단계"></section>
+
+      <section class="compare">
+        <div class="pane" id="pane-a">
+          <div class="pane-head"><h3>UniMate</h3><select id="clip-a" aria-label="UniMate 클립"></select></div>
+          <canvas aria-label="UniMate 애니메이션 — 드래그 회전, 휠 확대"></canvas>
+          <p class="pane-msg" role="status"></p>
+        </div>
+        <div class="pane" id="pane-b">
+          <div class="pane-head"><h3>Kimodo</h3><select id="clip-b" aria-label="Kimodo 클립"></select></div>
+          <canvas aria-label="Kimodo 애니메이션 — 드래그 회전, 휠 확대"></canvas>
+          <p class="pane-msg" role="status"></p>
+        </div>
+      </section>
+
+      <div class="transport" role="toolbar" aria-label="재생 도구">
+        <button id="play" aria-pressed="true">일시정지</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="재생 위치" />
+        <span id="time" class="time">0.0s</span>
+        <label>속도 <select id="speed"><option>0.5</option><option selected>1</option><option>2</option></select></label>
+        <label class="chk"><input type="checkbox" id="bones" checked /> 골격 표시</label>
+        <label class="chk"><input type="checkbox" id="mesh" checked /> 메시 표시</label>
+      </div>
+      <p class="hint">드래그: 회전 · 휠/핀치: 확대 · 오른쪽 드래그: 이동 · Space: 재생/정지 · 두 화면은 같은 시간으로 재생된다</p>
+    </main>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
